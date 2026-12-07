@@ -73,14 +73,13 @@
     <div class="eyebrow">WELCOME BACK</div>
     <h2 id="signin-title">Sign in to<br><em>ClinicFlow.</em></h2>
     <p class="signin-copy">Use your Google account to continue.</p>
-    <div id="google-signin-button"></div>
+    <button class="google-signin" id="google-signin-button" type="button"><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
     <div class="signin-profile" id="signin-profile" hidden><img id="profile-picture" alt="" /><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div>
     <button class="signout-button" id="signout-button" type="button" hidden>Sign out of this demo</button>
-    <p class="signin-note">Demo sign-in only. This static site does not protect clinic or patient data.</p>
+    <p class="signin-note">Google verifies your account through Firebase Authentication. Sign-in does not grant access to clinic or patient data.</p>
     <p class="signin-status" id="signin-status" role="status" aria-live="polite"></p>
   </dialog>
   <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark">✳</span> clinicflow</a><span>Thoughtful automation for local care.</span><span>Demo concept · © 2026 ClinicFlow</span></footer>
-  <script src="script.js?v=google-login"></script>
+  <script type="module" src="script.js?v=firebase-auth"></script>
 </body>
 </html>
-

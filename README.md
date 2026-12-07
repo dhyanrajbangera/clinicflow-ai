@@ -18,7 +18,7 @@ Open `index.html` in a browser. There is no build step or dependency installatio
 - The mobile navigation opens and closes.
 - The enquiry form shows a local demo confirmation. It does not submit or store the entered details.
 - The appointment chat is a visual prototype, not a connected WhatsApp bot.
-- Google sign-in uses the supplied OAuth web client ID and displays profile claims for the current page session only. No token or profile is stored or sent to a server.
+- Google sign-in is handled by Firebase Authentication. Firebase verifies the provider credential and keeps the user's sign-in session on this browser.
 
 ## Before real clinic use
 
@@ -26,4 +26,6 @@ This static site does not connect to WhatsApp, a calendar, an AI model, or a pat
 
 Pricing on the page is an illustrative starting point, not a binding offer. Messaging, provider fees, and taxes may be extra.
 
-The browser-only Google sign-in is not access control. A production app must verify Google ID tokens server-side and enforce authorization on its backend. In Google Cloud Console, add `https://dhyanrajbangera.github.io` as an authorized JavaScript origin for the OAuth web client. Use a backend for production redirect URIs.
+The Firebase Authentication login verifies identity, but this GitHub Pages site has no private backend or patient records. Treat every page and asset here as public. Protect future private data with backend authorization or Firebase Security Rules; never rely on hiding client-side screens. Firebase client configuration is public by design, while service-account keys and OAuth client secrets must stay private.
+
+The Firebase project uses the Spark no-cost plan, with Gemini and Google Analytics disabled. Google sign-in is enabled under Firebase Authentication → Sign-in method, and `dhyanrajbangera.github.io` is listed under Authentication → Settings → Authorized domains. The selected support email may appear to users on Google's sign-in/consent screen.
