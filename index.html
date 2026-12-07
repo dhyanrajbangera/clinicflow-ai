@@ -10,11 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth.css" />
 </head>
 <body>
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="#top" aria-label="ClinicFlow home"><span class="brand-mark">✳</span> clinicflow</a>
     <div class="nav-links"><a href="#how">How it works</a><a href="#features">Capabilities</a><a href="#plans">Plans</a></div>
+    <button class="nav-login" id="open-signin" type="button">Sign in</button>
     <a class="nav-cta" href="#contact">Talk to us <span>↗</span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
   </nav>
@@ -65,6 +67,18 @@
 
     <section class="contact section-pad" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">YOUR NEXT STEP, MADE EASY</div><h2>Let's make room<br>for <em>better care.</em></h2><p>Tell us a little about your clinic. We'll show you what a calmer front desk could look like.</p></div><form class="contact-form" id="contact-form"><label for="clinic">Clinic or practice name</label><input id="clinic" name="clinic" placeholder="e.g. Rao Family Clinic" required><label for="city">City</label><input id="city" name="city" placeholder="e.g. Mangaluru" required><label for="email">Your work email</label><input id="email" name="email" type="email" placeholder="you@yourclinic.in" required><button class="button button-dark" type="submit">Request a walkthrough <span>↗</span></button><p class="form-note">Demo form only — your details stay in this browser and are not sent anywhere.</p><p id="form-success" class="form-success" role="status" hidden>Thanks! This is a demo form. Connect a form service to receive enquiries.</p></form></div></section>
   </main>
+  <dialog class="signin-dialog" id="signin-dialog" aria-labelledby="signin-title">
+    <button class="dialog-close" id="close-signin" type="button" aria-label="Close sign in">×</button>
+    <div class="brand dialog-brand"><span class="brand-mark">✳</span> clinicflow</div>
+    <div class="eyebrow">WELCOME BACK</div>
+    <h2 id="signin-title">Sign in to<br><em>ClinicFlow.</em></h2>
+    <p class="signin-copy">Use your Google account to continue.</p>
+    <div id="google-signin-button"></div>
+    <div class="signin-profile" id="signin-profile" hidden><img id="profile-picture" alt="" /><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div>
+    <button class="signout-button" id="signout-button" type="button" hidden>Sign out of this demo</button>
+    <p class="signin-note">Demo sign-in only. This static site does not protect clinic or patient data.</p>
+    <p class="signin-status" id="signin-status" role="status" aria-live="polite"></p>
+  </dialog>
   <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark">✳</span> clinicflow</a><span>Thoughtful automation for local care.</span><span>Demo concept · © 2026 ClinicFlow</span></footer>
   <script src="script.js"></script>
 </body>
